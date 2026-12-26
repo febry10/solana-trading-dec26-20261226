@@ -24,6 +24,15 @@
 // window and on leave-one-rally-out cuts; the parameters were picked for
 // robustness across those cuts, not for the single best full-window number.
 //
+// Revision note (2026-12-26, reviser round): MAX_HOLD_BARS 4 -> 3 was tried
+// and REVERTED. A close-fill replica simulation favoured 3 bars (+$140 vs
+// +$62, 4 of 5 leave-one-rally-out cuts positive vs 3 of 5), but the real
+// grade-local worktree run scored it far worse: +$158.82, 49 trades, 50.0%
+// win rate, 2.79% max DD, 3 rejected orders, vs +$492.52 / 43 / 60.9% /
+// 1.91% / 0 rejected at 4 bars. The proxy misled because the harness fills
+// at the next bar's open, not its close. Lesson recorded, not retried: the
+// builder's 4-bar hold stands, and no further parameter tuning was attempted.
+//
 // Determinism: no clock, no environment, no randomness; every decision is a
 // pure function of the bars seen so far, so two runs produce byte-identical
 // action logs.
